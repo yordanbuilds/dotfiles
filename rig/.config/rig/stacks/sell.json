@@ -1,7 +1,7 @@
 {
   "root": "~/code/sell",
   "server": {
-    "sail": "./vendor/bin/sail up -d",
+    "sail": "./vendor/bin/sail up -d --build",
     "vite": {
       "run": "./vendor/bin/sail npm run build",
       "after": "sail"
