@@ -3,7 +3,7 @@
 
 -- Unbind Omarchy defaults whose keys are repurposed below.
 hl.unbind("SUPER + F")              -- was: Full screen -> File manager
-hl.unbind("SUPER + SHIFT + F")      -- was: File manager -> Full screen
+hl.unbind("SUPER + SHIFT + F")      -- was: File manager (Folio) -> Flea, bound by the flea --default block below
 hl.unbind("SUPER + G")              -- was: Toggle window grouping -> GitHub
 hl.unbind("SUPER + S")              -- was: Toggle scratchpad -> Screenshot (edit)
 hl.unbind("SUPER + SHIFT + S")      -- was: Google Maps -> Screenshot (clipboard)
@@ -16,7 +16,7 @@ hl.unbind("SUPER + SHIFT + RETURN") -- was: Browser -> app launcher
 hl.unbind("SUPER + Q")              -- was: Close window (SUPER + W still closes) -> Previous workspace
 
 -- Applications
-o.bind("SUPER + F", "File manager", { omarchy = "nautilus" })
+o.bind("SUPER + F", "File manager", { launch = "flea --gui" })
 o.bind("SUPER + B", "Browser", { omarchy = "browser" })
 o.bind("SUPER + SHIFT + B", "Browser (private)", { omarchy = "browser --private" })
 o.bind("SUPER + P", "PhpStorm",
@@ -49,7 +49,6 @@ o.bind("SUPER + SHIFT + S", "Screenshot region (clipboard)", "omarchy-capture-sc
 
 -- Workspaces and fullscreen
 o.bind("SUPER + Q", "Previous workspace", hl.dsp.focus({ workspace = "previous" }))
-o.bind("SUPER + SHIFT + F", "Full screen", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 o.bind("SHIFT + F11", "Full screen", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 
 -- >>> rig >>>  Added at your request — yours to edit or remove.
@@ -63,6 +62,17 @@ o.bind("SUPER + N", "Jot", "omarchy-shell shell toggle yordanbuilds.jot '{}'")
 -- Dictation keys from before Alt + Space and Right Alt became the defaults.
 -- Remove these lines to give the keys back to applications.
 if o.dictation_installed and o.dictation_installed() then
-  o.bind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+  o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
   o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
 end
+
+-- flea --default: begin. Written by `flea --default`; `flea --default off` removes the block whole.
+hl.unbind("SUPER + SHIFT + F")
+o.bind("SUPER + SHIFT + F", "File manager", { launch = 'flea --gui' })
+hl.unbind("SUPER + ALT + SHIFT + F")
+o.bind("SUPER + ALT + SHIFT + F", "File manager (cwd)", { launch = 'flea --gui "$(omarchy-cmd-terminal-cwd)"' })
+-- flea --default: end.
+
+-- flea --picker: begin. Written by `flea --picker`; `flea --picker off` removes the block whole.
+o.window("com.thisisgm.flea.picker", { tag = "+floating-window" })
+-- flea --picker: end.
