@@ -1,0 +1,21 @@
+#!/bin/bash
+
+# Some Omarchy migrations edit ~/.config/omarchy/shell.json by moving a new file
+# over it, which replaces the stow link with a plain file and leaves the copy in
+# ~/dotfiles stale. After each update, put the link back: `stow --adopt` moves
+# the live file into the repo and relinks it, so the update's edits show up as
+# a `git diff` to review. Nothing is committed here.
+
+dotfiles="$HOME/dotfiles"
+live="$HOME/.config/omarchy/shell.json"
+
+[[ -d $dotfiles/omarchy ]] || exit 0
+[[ -e $live && ! -L $live ]] || exit 0
+
+stow --dir="$dotfiles" --target="$HOME" --adopt omarchy || exit 1
+
+# The shell watches the old file, so it has to pick the link up again.
+omarchy-restart-shell >/dev/null 2>&1 || true
+
+omarchy-notification-send "Dotfiles relinked" \
+  "The update replaced shell.json; it is linked again. Review: git -C ~/dotfiles diff"

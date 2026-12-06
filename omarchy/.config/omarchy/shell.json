@@ -1,6 +1,6 @@
 {
   "bar": {
-    "background": "opaque",
+    "background": "none",
     "layout": {
       "center": [
         {
@@ -53,6 +53,9 @@
           "id": "omarchy.network"
         },
         {
+          "id": "omarchy.mv7plus"
+        },
+        {
           "id": "omarchy.audio"
         },
         {
@@ -65,6 +68,9 @@
       "tray": []
     },
     "position": "top"
+  },
+  "dock": {
+    "visibility": "off"
   },
   "idle": {
     "lock": 10800,
@@ -79,6 +85,9 @@
     },
     {
       "id": "typecraft.omacast"
+    },
+    {
+      "id": "io.voxtype.settings"
     }
   ],
   "version": 1
