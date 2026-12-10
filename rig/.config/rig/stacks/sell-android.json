@@ -1,0 +1,21 @@
+{
+  "root": "/mnt/data/code/sell-android",
+  "device": {
+    "emulator": {
+      "run": "~/Android/Sdk/emulator/emulator -avd Medium_Phone_API_37.0 -no-boot-anim",
+      "ready": "Boot completed"
+    },
+    "logcat": {
+      "run": "adb logcat -v color '*:W' | grep --line-buffered -i -E 'app\\.sell\\.merchant|AndroidRuntime'",
+      "after": "emulator"
+    }
+  },
+  "app": {
+    "install": {
+      "run": "JAVA_HOME=/opt/android-studio/jbr ./gradlew installDebug && adb shell am start -n app.sell.merchant.debug/app.sell.merchant.MainActivity",
+      "after": "emulator"
+    }
+  },
+  "claude": "claude",
+  "terminal": null
+}
